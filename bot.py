@@ -5,15 +5,15 @@ from create_bot import dp, bot
 from handlers import handlers_codeword
 
 
-about = """
-Привет - это чат бот, который отправляет материал по кодовым словам, введите кодовое слово
+text_command_start = """
+Напишите кодовое слово:
 """
 
 async def main():
 
     @dp.message(CommandStart())
     async def echo(message: Message):
-        await message.answer(text=about)
+        await message.answer(text=text_command_start)
 
     dp.include_router(handlers_codeword.router)
 
