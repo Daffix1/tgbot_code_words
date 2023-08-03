@@ -1,59 +1,87 @@
-from aiogram import Router
-from aiogram.types import Message
+from aiogram import Router, F
+from aiogram.types import Message, CallbackQuery
 from create_bot import bot
-from handlers.dictionary_codeword import *
-from material.description_for_material import *
-
+from keyboards.inline_keyboards import like_dislike_keyboard
+from data_base.dictionary_codeword import *
+from data_base.description_for_material import *
+from data_base.like_dislike_base import *
 
 router = Router()
-
+stat = None
 
 @router.message()
 async def send_codeword_answer(message: Message):
+    global stat
+    stat = message.text.lower()
     # если кодовое слово содержит ссылку
     if message.text.lower() in LINKS_CODEWORD_DICT:
         if links_description_dict[message.text.lower()] == ' ':
-            await message.answer(text=LINKS_CODEWORD_DICT[message.text.lower()])
-        else:# отправка текста
+            await message.answer(text=LINKS_CODEWORD_DICT[message.text.lower()],
+                                 reply_markup=like_dislike_keyboard)
+        else:  # отправка текста
             await message.answer(text=links_description_dict[message.text.lower()])
             # отправка ссылки
-            await message.answer(text=LINKS_CODEWORD_DICT[message.text.lower()])
+            await message.answer(text=LINKS_CODEWORD_DICT[message.text.lower()],
+                                 reply_markup=like_dislike_keyboard)
 
     # если кодовое слово содержит видео
     elif message.text.lower() in VIDEO_CODEWORD_DICT:
-
         # отправка текста
         await message.answer(text='Подождите немного, видео загружается 😊')
         # отправка видео
         await bot.send_video(chat_id=message.chat.id,
-                            video=VIDEO_CODEWORD_DICT[message.text.lower()],
-                            width=1080,height=1920)
+                             video=VIDEO_CODEWORD_DICT[message.text.lower()],
+                             width=1080, height=1920,
+                             reply_markup=like_dislike_keyboard)
 
     # если кодовое слово содержит картинку
     elif message.text.lower() in PICTURE_CODEWORD_DICT:
         if pictures_description_dict[message.text.lower()] == ' ':
             await bot.send_photo(chat_id=message.chat.id,
-                                 photo=PICTURE_CODEWORD_DICT[message.text.lower()])
+                                 photo=PICTURE_CODEWORD_DICT[message.text.lower()],
+                                 reply_markup=like_dislike_keyboard)
         else:
             # отправка текста
             await message.answer(text=pictures_description_dict[message.text.lower()])
             # отправка картинки
             await bot.send_photo(chat_id=message.chat.id,
-                                 photo=PICTURE_CODEWORD_DICT[message.text.lower()])
+                                 photo=PICTURE_CODEWORD_DICT[message.text.lower()],
+                                 reply_markup=like_dislike_keyboard)
 
     # если кодовое слово содержит пдф или другой файл
     elif message.text.lower() in FILE_CODEWORD_DICT:
         if files_description_dict[message.text.lower()] == ' ':
             await bot.send_document(chat_id=message.chat.id,
-                                    document=FILE_CODEWORD_DICT[message.text.lower()])
+                                    document=FILE_CODEWORD_DICT[message.text.lower()],
+                                    reply_markup=like_dislike_keyboard)
         else:
             # отправка текста
             await message.answer(text=files_description_dict[message.text.lower()])
             # отправка файла
             await bot.send_document(chat_id=message.chat.id,
-                                    document=FILE_CODEWORD_DICT[message.text.lower()])
+                                    document=FILE_CODEWORD_DICT[message.text.lower()],
+                                    reply_markup=like_dislike_keyboard
+                                    )
 
     else:
         await message.answer('Такого кодового слова нет, возможно вы ошиблись')
 
 
+@router.callback_query(F.data == 'like')
+async def pressed_like_button(callback: CallbackQuery):
+    poll[stat]['like'] += 1
+    await callback.answer(text='Нажал нравится')
+    await callback.bot.send_message(chat_id=callback.from_user.id, text='Спасибо за ваш отзыв!\nОн помогает '
+                                                                        'делать наши задания еще лучше ❤️')
+    await callback.message.delete_reply_markup()
+
+
+
+
+@router.callback_query(F.data == 'dislike')
+async def pressed_dislike_button(callback: CallbackQuery):
+    poll[stat]['dislike'] += 1
+    await callback.answer(text='Нажал не нравится')
+    await callback.bot.send_message(chat_id=callback.from_user.id , text='Спасибо за ваш отзыв!\nОн помогает '
+                                                                        'делать наши задания еще лучше ❤️')
+    await callback.message.delete_reply_markup()
