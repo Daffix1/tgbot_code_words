@@ -70,18 +70,17 @@ async def send_codeword_answer(message: Message):
 @router.callback_query(F.data == 'like')
 async def pressed_like_button(callback: CallbackQuery):
     poll[stat]['like'] += 1
-    await callback.answer(text='Нажал нравится')
+    await callback.answer(text='Спасибо за отзыв')
     await callback.bot.send_message(chat_id=callback.from_user.id, text='Спасибо за ваш отзыв!\nОн помогает '
                                                                         'делать наши задания еще лучше ❤️')
-    await callback.message.delete_reply_markup()
-
+    await callback.message.edit_reply_markup(reply_markup=None)
 
 
 
 @router.callback_query(F.data == 'dislike')
 async def pressed_dislike_button(callback: CallbackQuery):
     poll[stat]['dislike'] += 1
-    await callback.answer(text='Нажал не нравится')
+    await callback.answer(text='Спасибо за отзыв')
     await callback.bot.send_message(chat_id=callback.from_user.id , text='Спасибо за ваш отзыв!\nОн помогает '
                                                                         'делать наши задания еще лучше ❤️')
-    await callback.message.delete_reply_markup()
+    await callback.message.edit_reply_markup(reply_markup=None)
