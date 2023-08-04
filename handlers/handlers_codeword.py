@@ -4,10 +4,11 @@ from create_bot import bot
 from keyboards.inline_keyboards import like_dislike_keyboard
 from data_base.dictionary_codeword import *
 from data_base.description_for_material import *
-from data_base.like_dislike_base import *
+from data_base.like_dislike_base import poll
 
 router = Router()
 stat = None
+
 
 @router.message()
 async def send_codeword_answer(message: Message):
@@ -74,8 +75,6 @@ async def pressed_like_button(callback: CallbackQuery):
     await callback.message.answer(text='Спасибо за ваш отзыв!\nОн помогает '
                                        'делать наши задания еще лучше ❤️')
     await callback.message.delete_reply_markup()
-
-
 
 
 @router.callback_query(F.data == 'dislike')

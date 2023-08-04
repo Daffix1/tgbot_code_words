@@ -1,9 +1,9 @@
 import asyncio
 from aiogram import F
-from data_base.like_dislike_base import poll, func_pretty_table
+from data_base.like_dislike_base import not_null_value_dict, poll
 from aiogram.types import Message
 from aiogram.filters import CommandStart
-from create_bot import dp, bot, admin_id
+from create_bot import dp, bot, admin_id, password_for_table
 from handlers import handlers_codeword
 
 
@@ -11,16 +11,22 @@ text_command_start = """
 Напишите кодовое слово:
 """
 
+
 async def main():
 
+    # команда старт
     @dp.message(CommandStart())
     async def echo(message: Message):
         await message.answer(text=text_command_start)
         await bot.send_message(chat_id=admin_id, text=str(message.chat.id))
 
-    @dp.message(F.text == '12ка?63262фывквООф')
+    # команда для показа таблицы с голосованием
+    @dp.message(F.text == password_for_table)
     async def test(message: Message):
-        await message.answer(text=func_pretty_table(poll))
+        try:
+            await message.answer(text=not_null_value_dict(poll))
+        except:
+            await message.answer(text='Пустая таблица')
 
     dp.include_router(handlers_codeword.router)
 
