@@ -4,7 +4,8 @@ from aiogram.types import FSInputFile
 LINKS_CODEWORD_DICT = {
     'фото': 'https://pin.it/59zwHYL',
     'опыты': 'https://bit.ly/2WHFQBS',
-    'кухонные лайфхаки': 'https://www.canva.com/design/DAEzSc4tOrA/Qsr5tIgi5-skjU06A8pEsA/watch?utm_content=DAEzSc4tOrA&utm_campaign=designshare&utm_medium=link&utm_source=publishsharelink'
+    'кухонные лайфхаки': 'https://www.canva.com/design/DAEzSc4tOrA/Qsr5tIgi5-skjU06A8pEsA/watch?utm_content=DAEzSc4tOrA&utm_campaign=designshare&utm_medium=link&utm_source=publishsharelink',
+    'танцы шманцы обниманцы': 'https://yandex.ru/video/preview/3611247226451564714'
 }
 
 VIDEO_CODEWORD_DICT = {
