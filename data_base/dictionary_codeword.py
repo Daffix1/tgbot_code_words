@@ -32,7 +32,7 @@ FILE_CODEWORD_DICT = {
     '20 вопросов': FSInputFile(path='material/files/20 вопросов.pdf'),
 }
 WITHOUT_VOTE_WORD_DICT = {
-    'бантик': FSInputFile(path='material/video/Бантик.MP4'),
+    'бантик': "https://disk.yandex.ru/d/xlxnidzH9t0qRw",
     'скидка': 'Спасибо за ваш заказ! 🫶🏻\n\n'
               'Для вас мы приготовили промокод «хочуеще», который даст скидку 15% на любой заказ. Промокод действует на нашем сайте letstrystore.ru\n\n'
               '⭐️⭐️⭐️⭐️⭐️\n'
