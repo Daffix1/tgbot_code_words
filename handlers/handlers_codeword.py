@@ -27,13 +27,22 @@ async def send_codeword_answer(message: Message):
 
     # если кодовое слово содержит видео
     elif message.text.lower() in VIDEO_CODEWORD_DICT:
-        # отправка текста
-        await message.answer(text='Подождите немного, видео загружается 😊')
-        # отправка видео
-        await bot.send_video(chat_id=message.chat.id,
-                             video=VIDEO_CODEWORD_DICT[message.text.lower()],
-                             width=1080, height=1920,
-                             reply_markup=like_dislike_keyboard)
+        if videos_description_dict[message.text.lower()] == ' ':
+            # отправка текста
+            await message.answer(text='Подождите немного, видео загружается 😊')
+            # отправка видео
+            await bot.send_video(chat_id=message.chat.id,
+                                 video=VIDEO_CODEWORD_DICT[message.text.lower()],
+                                 width=1080, height=1920,
+                                 reply_markup=like_dislike_keyboard)
+        else: # отправка текста
+            await message.answer(text=videos_description_dict[message.text.lower()])
+            await message.answer(text='Подождите немного, видео загружается 😊')
+            # отправка ссылки
+            await bot.send_video(chat_id=message.chat.id,
+                                 video=VIDEO_CODEWORD_DICT[message.text.lower()],
+                                 width=1080, height=1920,
+                                 reply_markup=like_dislike_keyboard)
 
     # если кодовое слово содержит картинку
     elif message.text.lower() in PICTURE_CODEWORD_DICT:

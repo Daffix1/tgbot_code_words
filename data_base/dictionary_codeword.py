@@ -12,7 +12,8 @@ VIDEO_CODEWORD_DICT = {
     'челендж': FSInputFile(path='material/video/Челендж.mp4'),
     'бокал': FSInputFile(path='material/video/Бокал.mp4'),
     'фортуна': FSInputFile(path='material/video/Фортуна.mp4'),
-    'тикток': FSInputFile(path='material/video/Тикток.mp4')
+    'тикток': FSInputFile(path='material/video/Тикток.mp4'),
+    'бантик': FSInputFile(path='material/video/Бантик.MP4')
 
 }
 
