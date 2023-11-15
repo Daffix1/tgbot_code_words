@@ -72,6 +72,15 @@ async def send_codeword_answer(message: Message):
                                     document=FILE_CODEWORD_DICT[message.text.lower()],
                                     reply_markup=like_dislike_keyboard
                                     )
+    elif message.text.lower() in WITHOUT_VOTE_WORD_DICT:
+        if message.text.lower() == 'бантик':
+            await message.answer(text=videos_description_dict[message.text.lower()])
+            await message.answer(text='Подождите немного, видео загружается 😊')
+            await bot.send_video(chat_id=message.chat.id,
+                                 video=WITHOUT_VOTE_WORD_DICT[message.text.lower()],
+                                 width=1080, height=1920)
+        else:
+            await message.answer(text=WITHOUT_VOTE_WORD_DICT[message.text.lower()])
 
     else:
         await message.answer('Такого кодового слова нет, возможно вы ошиблись')
