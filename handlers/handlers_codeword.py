@@ -9,6 +9,26 @@ from data_base.like_dislike_base import poll
 router = Router()
 stat = None
 
+text_zaglushka_Russia = """Привет! Мы знаем, что ты наверняка сейчас весь в предновогодней суете, поэтому удели это время близким, а приключения пусть начнутся уже после Нового года! 🎄 \n
+Сейчас мы заканчиваем составление полезных мини-гайдов по каждому месту из Кружки, чтобы сделать твои путешествия в 2024 году еще более классными! Гайды появятся в боте с 1 января, мы сообщим, как только можно будет их получить 💖 \n
+С наступающим!"""
+
+text_zaglushka_Happy = """Привет! Мы знаем, что ты наверняка сейчас весь в предновогодней суете, поэтому удели это время близким, а приключения пусть начнутся уже после Нового года! 🎄 \n
+А мы сейчас готовим для тебя новогодний подарок! К каждому заданию из твоей Кружки Счастья мы составляем полезные подсказки для выполнения и добавляем наши комментарии 🙂\n
+Мы сообщим, как только можно будет их получить 💖 \n
+С наступающим!"""
+
+@router.message(F.text == 'счастье')
+async def happy(message: Message):
+    await message.answer(text=text_zaglushka_Happy)
+
+@router.message(F.text == 'Счастье')
+async def happy(message: Message):
+    await message.answer(text=text_zaglushka_Happy)
+
+@router.message(F.text == 'Россия')
+async def happy(message: Message):
+    await message.answer(text=text_zaglushka_Russia)
 
 @router.message()
 async def send_codeword_answer(message: Message):
