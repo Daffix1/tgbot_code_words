@@ -5,30 +5,40 @@ from keyboards.inline_keyboards import like_dislike_keyboard
 from data_base.dictionary_codeword import *
 from data_base.description_for_material import *
 from data_base.like_dislike_base import poll
+from data_base.dictionary_file_for_cup import *
 
 router = Router()
 stat = None
 
-text_zaglushka_Russia = """Привет! Мы знаем, что ты наверняка сейчас весь в предновогодней суете, поэтому удели это время близким, а приключения пусть начнутся уже после Нового года! 🎄 \n
-Сейчас мы заканчиваем составление полезных мини-гайдов по каждому месту из Кружки, чтобы сделать твои путешествия в 2024 году еще более классными! Гайды появятся в боте с 1 января, мы сообщим, как только можно будет их получить 💖 \n
-С наступающим!"""
+text_zaglushka_Russia = """Привет! К каждому месту мы подготовили мини-гайды 🗺️\n
+Внутри будут:
+• лучшее время для путешествия
+• местные блюда, которые стоит попробовать
+• топ лучших мест для туристов 
+• советы от местных (это мы сделаем вместе с вами!)\n
+Для того, чтобы получить гайд, напиши название места. Напиши его так же, как оно написано на рисунке.\n
+Незабываемых путешествий! ✈️"""
 
-text_zaglushka_Happy = """Привет! Мы знаем, что ты наверняка сейчас весь в предновогодней суете, поэтому удели это время близким, а приключения пусть начнутся уже после Нового года! 🎄 \n
-А мы сейчас готовим для тебя новогодний подарок! К каждому заданию из твоей Кружки Счастья мы составляем полезные подсказки для выполнения и добавляем наши комментарии 🙂\n
-Мы сообщим, как только можно будет их получить 💖 \n
-С наступающим!"""
+text_zaglushka_Happy = """Привет! К каждому заданию мы подготовили небольшие комментарии или подсказки.\n
+Чтобы их получить, отправь номер того задания, который ты собрался выполнять. Номер ты можешь узнать вот в этой картинке ☺️"""
 
 @router.message(F.text == 'счастье')
 async def happy(message: Message):
     await message.answer(text=text_zaglushka_Happy)
+    await bot.send_photo(chat_id=message.chat.id,
+                         photo=HAPPY_FILE['0'])
 
 @router.message(F.text == 'Счастье')
 async def happy(message: Message):
     await message.answer(text=text_zaglushka_Happy)
+    await bot.send_photo(chat_id=message.chat.id,
+                         photo=HAPPY_FILE['0'])
 
 @router.message(F.text == 'Россия')
 async def happy(message: Message):
     await message.answer(text=text_zaglushka_Russia)
+    await bot.send_photo(chat_id=message.chat.id,
+                         photo=RUSSIAN_PLACE_FILE['стикеры'])
 
 @router.message()
 async def send_codeword_answer(message: Message):
@@ -99,6 +109,17 @@ async def send_codeword_answer(message: Message):
         else:
             await message.answer(text=without_vote_description_dict[message.text.lower()])
             await message.answer(text=WITHOUT_VOTE_WORD_DICT[message.text.lower()])
+
+    # если кодовое слово - это слово из кружек счастья
+    elif message.text.lower() in HAPPY_FILE:
+        await message.answer(text="грузим файл")
+        await bot.send_document(chat_id=message.chat.id,
+                                document=HAPPY_FILE[message.text.lower()])
+    # если кодовое слово - это слово из кружек России
+    elif message.text.lower() in RUSSIAN_PLACE_FILE:
+        await message.answer(text="грузим файл")
+        await bot.send_document(chat_id=message.chat.id,
+                                document=RUSSIAN_PLACE_FILE[message.text.lower()])
 
 
     else:
